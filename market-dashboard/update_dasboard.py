@@ -24,7 +24,7 @@ def fetch_market_data():
     for name, meta in ASSETS.items():
         try:
             hist = yf.Ticker(meta["ticker"]).history(period="1y")
-            close = hist["Close"].dropna()
+            close = hist["Close"].squeeze().dropna()
             if len(close) < 30:
                 continue
 
@@ -153,28 +153,21 @@ def write_markdown(df):
     ]
     md_table = "\n".join([header, separator] + rows)
 
-    readme_content = f"""# Automated Macro & FX Market Dashboard
-
-> **Last Automated Refresh:** {now_eat} ({now_utc})  
-> **Pipeline:** Python (`yfinance`, `pandas`, `matplotlib`) + GitHub Actions CI/CD
-
-## Market Snapshot & Volatility Monitor
-
-{md_table}
-
----
-
-## Cross-Asset & Regional FX Visuals
-
-![Market Dashboard Snapshot](./market_snapshot.png)
-
----
-
-### Methodology Notes
-* **Realized Volatility:** Computed as the 30-trading-day standard deviation of daily logarithmic returns, annualized by $\\sqrt{{252}}$.
-* **Yield Conventions:** Fixed-income yield changes (US 10Y Treasury) are expressed in basis points (`bps`); equities, commodities, and spot FX rates are expressed in percentage changes.
-* **Data Source:** Public end-of-day market feeds retrieved programmatically via Yahoo Finance.
-"""
+    readme_content = (
+        f"# Automated Macro & FX Market Dashboard\n\n"
+        f"> **Last Automated Refresh:** {now_eat} ({now_utc})  \n"
+        f"> **Pipeline:** Python (`yfinance`, `pandas`, `matplotlib`) + GitHub Actions CI/CD\n\n"
+        f"## Market Snapshot & Volatility Monitor\n\n"
+        f"{md_table}\n\n"
+        f"---\n\n"
+        f"## Cross-Asset & Regional FX Visuals\n\n"
+        f"![Market Dashboard Snapshot](./market_snapshot.png)\n\n"
+        f"---\n\n"
+        f"### Methodology Notes\n"
+        f"* **Realized Volatility:** Computed as the 30-trading-day standard deviation of daily logarithmic returns, annualized by $\\sqrt{{252}}$.\n"
+        f"* **Yield Conventions:** Fixed-income yield changes (US 10Y Treasury) are expressed in basis points (`bps`); equities, commodities, and spot FX rates are expressed in percentage changes.\n"
+        f"* **Data Source:** Public end-of-day market feeds retrieved programmatically via Yahoo Finance.\n"
+    )
 
     readme_path = os.path.join(OUTPUT_DIR, "README.md")
     with open(readme_path, "w", encoding="utf-8") as f:
