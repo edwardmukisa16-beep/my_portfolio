@@ -1,0 +1,11 @@
+# Environments & Secrets
+.env
+*.env
+venv/
+__pycache__/
+
+# Private / Working Drafts
+private/
+scratch/
+~$*.xlsx
+~$*.docx
