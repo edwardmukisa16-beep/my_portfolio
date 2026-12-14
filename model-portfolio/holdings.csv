@@ -1,0 +1,11 @@
+Asset_Name,Ticker,Sleeve,Exchange,Currency,Target_Weight,Min_Weight,Max_Weight,Annual_Yield_Pct
+MTN Uganda Ltd,MTNU,Uganda Equities (USE),USE,UGX,0.10,0.07,0.14,0.0
+Stanbic Uganda Holdings,SBU,Uganda Equities (USE),USE,UGX,0.09,0.06,0.13,0.0
+Bank of Baroda Uganda,BOBU,Uganda Equities (USE),USE,UGX,0.06,0.03,0.10,0.0
+Safaricom PLC,SCOM,Kenya Equities (NSE),NSE,KES,0.06,0.03,0.10,0.0
+Equity Group Holdings,EQTY,Kenya Equities (NSE),NSE,KES,0.05,0.03,0.08,0.0
+KCB Group PLC,KCB,Kenya Equities (NSE),NSE,KES,0.05,0.03,0.08,0.0
+East African Breweries,EABL,Kenya Equities (NSE),NSE,KES,0.04,0.02,0.07,0.0
+BoU 15Y Treasury Bond,BOU-15Y,Uganda Sovereign Bonds,BoU,UGX,0.25,0.20,0.30,17.925
+BoU 10Y Treasury Bond,BOU-10Y,Uganda Sovereign Bonds,BoU,UGX,0.20,0.15,0.25,17.000
+BoU 364D Treasury Bill,BOU-364D,Uganda Money Market,BoU,UGX,0.10,0.05,0.20,13.250
