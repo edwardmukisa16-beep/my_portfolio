@@ -38,7 +38,11 @@ The portfolio seeks to deliver consistent real total returns in UGX over a 3-to-
 | **Total Portfolio** | | | | **100.0%** | | |
 
 ## 4. Valuation, FX Translation & Rebalancing Policy
-* **Cross-Border FX Translation (`KES → UGX`):** Kenyan equities trade in KES on the Nairobi Securities Exchange and are marked-to-market in UGX using the live cross-rate $\text{KES/UGX}_t = \frac{\text{USD/UGX}_t}{\text{USD/KES}_t}$:
-  $$R_{\text{UGX},t} = (1 + R_{\text{KES},t}) \times \frac{\text{KES/UGX}_t}{\text{KES/UGX}_{t-1}} - 1$$
+* **Cross-Border FX Translation (`KES → UGX`):** Kenyan equities trade in KES on the Nairobi Securities Exchange and are marked-to-market in UGX using the live cross-rate $`\text{KES/UGX}_t = \frac{\text{USD/UGX}_t}{\text{USD/KES}_t}`$:
+
+$$
+R_{\text{UGX},t} = (1 + R_{\text{KES},t}) \times \frac{\text{KES/UGX}_t}{\text{KES/UGX}_{t-1}} - 1
+$$
+
 * **Return Frequency Convention:** Portfolio risk metrics are evaluated on monthly return intervals ($\sqrt{12}$ annualization) to avoid artificial volatility compression from thinly traded regional counters, while `KES/UGX` currency marks update daily via automated market feeds.
 * **Rebalancing Schedule:** Calendar rebalancing occurs **quarterly** back to strategic target weights, applying `25 bps` friction to one-way turnover.
