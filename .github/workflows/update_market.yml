@@ -2,6 +2,7 @@ name: Update Market Dashboard
 
 on:
   schedule:
+    # Runs Monday to Friday at 18:00 UTC (21:00 EAT)
     - cron: "0 18 * * 1-5"
   push:
     branches:
@@ -10,6 +11,7 @@ on:
       - "market-dashboard/uganda_bonds.csv"
       - "model-portfolio/ea_market_prices.csv"
       - "equity-research/kcb_inputs.csv"
+      - "methodology-templates/attribution_inputs.csv"
   workflow_dispatch:
 
 permissions:
@@ -33,16 +35,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run all portfolio & research scripts
+      - name: Run all portfolio, research & attribution scripts
         run: |
           python market-dashboard/update_dashboard.py
           python model-portfolio/backtest_portfolio.py
           python equity-research/valuation_sensitivity.py
+          python methodology-templates/brinson_attribution.py
 
       - name: Commit and push updated outputs
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add market-dashboard/README.md market-dashboard/market_snapshot.png model-portfolio/README.md model-portfolio/portfolio_tearsheet.png equity-research/README.md equity-research/valuation_football_field.png
-          git diff --staged --quiet || git commit -m "chore: automated market, portfolio, and equity research refresh"
+          git add market-dashboard/README.md market-dashboard/market_snapshot.png model-portfolio/README.md model-portfolio/portfolio_tearsheet.png equity-research/README.md equity-research/valuation_football_field.png methodology-templates/README.md methodology-templates/attribution_bridge.png
+          git diff --staged --quiet || git commit -m "chore: automated market, portfolio, research, and attribution update"
           git push
