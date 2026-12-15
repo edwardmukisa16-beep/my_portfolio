@@ -1,13 +1,13 @@
 # Institutional Equity Research Desk
 
-## Active Coverage: KCB Group PLC (Regional Banking Coverage)
+## Active Coverage: KCB Group PLC
 
 | Ticker | Rating | Current Price | 12M Target Price | Implied Upside | Cost of Equity | Terminal Growth |
 | :--- | :---: | ---: | ---: | ---: | ---: | ---: |
 | `KCB (NSE / USE)` | **BUY** | KES 51.50 | **KES 72.30** | **+40.4%** | 16.5% | 6.0% |
 
-> **Spot Price Feed:** Shared Regional Price Table (2026-12-15) | **Last Refresh:** 2026-12-15 10:24 EAT  
-> **Report Document:** *Full PDF report (`KCB_Group_Equity_Research_2026.pdf`) scheduled for upload in this directory.*
+> **Spot Price Feed:** Regional Price Feed (`ea_market_prices.csv` as of 2026-12-15) | **Last Refresh:** 2026-12-15 10:40 EAT  
+> **Report Document:** *Full PDF report (`KCB_Group_Equity_Research_2026.pdf`) scheduled for upload in this directory.* | **Model Inputs:** [`kcb_inputs.csv`](./kcb_inputs.csv)
 
 ---
 
@@ -38,6 +38,6 @@ Blended 50/50 Residual Income and Dividend Discount intrinsic value per share (K
 
 ---
 
-### 3. Modeling Standards & Banking Valuation Notes
-* **Hybrid Architecture:** Fundamental earnings and dividend projections reflect point-in-time analyst forecasts from audited financial statements, while spot market price, implied upside, and rating refresh dynamically from the repository's regional price feed.
+### 3. Modeling Standards & Update Architecture
+* **Decoupled Data & Engine:** Fundamental forecasts reside in [`kcb_inputs.csv`](./kcb_inputs.csv) and regional share prices reside in [`ea_market_prices.csv`](../model-portfolio/ea_market_prices.csv). Updating either CSV automatically recalculates intrinsic values, implied upside, and charts via GitHub Actions.
 * **Clean Surplus Accounting:** Projected book value per share evolves strictly via $`\text{BVPS}_t = \text{BVPS}_{t-1} + \text{EPS}_t - \text{DPS}_t`$.

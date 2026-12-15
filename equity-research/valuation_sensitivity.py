@@ -3,45 +3,36 @@ from datetime import datetime, timezone, timedelta
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-import yfinance as yf
 
 OUTPUT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(OUTPUT_DIR)
 SHARED_PRICES_CSV = os.path.join(REPO_ROOT, "model-portfolio", "ea_market_prices.csv")
+INPUTS_CSV = os.path.join(OUTPUT_DIR, "kcb_inputs.csv")
 
-# ==============================================================================
-# ANALYST FUNDAMENTAL FORECASTS (Derived from Audited Annual Reports)
-# ==============================================================================
-COMPANY = {
-    "name": "KCB Group PLC (Regional Banking Coverage)",
-    "ticker": "KCB (NSE / USE)",
-    "csv_symbol": "KCB",          # Matches column in model-portfolio/ea_market_prices.csv
-    "yf_ticker": "KCB.NR",        # Optional Yahoo Finance ticker (falls back to CSV if unavailable)
-    "fallback_price": 51.50,      # Used only if both live feed and CSV are unavailable
-    "currency": "KES",
-    "bvps_0": 76.40,              # Current Book Value Per Share
-    "eps_proj": [15.20, 16.85, 18.50, 20.10, 21.80],   # 5Y Projected EPS
-    "dps_proj": [3.00, 3.50, 4.25, 5.00, 5.75],        # 5Y Projected Dividends/Share
-    "cost_of_equity": 0.165,      # 16.5% Regional Bank Cost of Equity (CAPM)
-    "terminal_growth": 0.060,     # 6.0% Long-Term Nominal EAC GDP Growth
-    "sustainable_roe": 0.185,     # 18.5% Normalized Terminal ROE
-    "peer_pe_range": (3.2, 4.6),  # Regional Tier-1 Bank P/E Multiple Range
-    "peer_pb_range": (0.65, 0.95),# Regional Tier-1 Bank P/B Multiple Range
-    "pdf_filename": "KCB_Group_Equity_Research_2026.pdf",
-}
+
+def load_company_config():
+    df = pd.read_csv(INPUTS_CSV)
+    p = dict(zip(df["Parameter"].str.strip(), df["Value"].astype(str).str.strip()))
+
+    return {
+        "name": p["company_name"],
+        "ticker": p["ticker"],
+        "csv_symbol": p["csv_symbol"],
+        "currency": p["currency"],
+        "fallback_price": float(p["fallback_price"]),
+        "bvps_0": float(p["bvps_0"]),
+        "eps_proj": [float(p[f"eps_y{i}"]) for i in range(1, 6)],
+        "dps_proj": [float(p[f"dps_y{i}"]) for i in range(1, 6)],
+        "cost_of_equity": float(p["cost_of_equity"]),
+        "terminal_growth": float(p["terminal_growth"]),
+        "sustainable_roe": float(p["sustainable_roe"]),
+        "peer_pe_range": (float(p["peer_pe_low"]), float(p["peer_pe_high"])),
+        "peer_pb_range": (float(p["peer_pb_low"]), float(p["peer_pb_high"])),
+        "pdf_filename": p["pdf_filename"],
+    }
 
 
 def resolve_spot_price(cfg):
-    # 1. Attempt live market quote if ticker is active
-    if cfg.get("yf_ticker"):
-        try:
-            hist = yf.Ticker(cfg["yf_ticker"]).history(period="5d")["Close"].squeeze().dropna()
-            if not hist.empty:
-                return float(hist.iloc[-1]), f"Live Market Feed (`{cfg['yf_ticker']}`)"
-        except Exception:
-            pass
-
-    # 2. Pull latest price from shared model-portfolio/ea_market_prices.csv
     csv_col = cfg.get("csv_symbol")
     if os.path.exists(SHARED_PRICES_CSV) and csv_col:
         try:
@@ -50,7 +41,7 @@ def resolve_spot_price(cfg):
                 valid = pd.to_numeric(df_p[csv_col], errors="coerce").dropna()
                 if not valid.empty:
                     as_of = df_p.loc[valid.index[-1], "Date"]
-                    return float(valid.iloc[-1]), f"Shared Regional Price Table ({as_of})"
+                    return float(valid.iloc[-1]), f"Regional Price Feed (`ea_market_prices.csv` as of {as_of})"
         except Exception:
             pass
 
@@ -160,29 +151,30 @@ def format_md_table(df, alignments):
 
 
 def build_research_page():
-    spot, price_source = resolve_spot_price(COMPANY)
-    ke = COMPANY["cost_of_equity"]
-    g = COMPANY["terminal_growth"]
-    curr = COMPANY["currency"]
+    cfg = load_company_config()
+    spot, price_source = resolve_spot_price(cfg)
+    ke = cfg["cost_of_equity"]
+    g = cfg["terminal_growth"]
+    curr = cfg["currency"]
 
-    ddm_bear = compute_ddm(COMPANY["dps_proj"], ke + 0.015, g - 0.010)
-    ddm_base = compute_ddm(COMPANY["dps_proj"], ke, g)
-    ddm_bull = compute_ddm(COMPANY["dps_proj"], ke - 0.015, g + 0.010)
+    ddm_bear = compute_ddm(cfg["dps_proj"], ke + 0.015, g - 0.010)
+    ddm_base = compute_ddm(cfg["dps_proj"], ke, g)
+    ddm_bull = compute_ddm(cfg["dps_proj"], ke - 0.015, g + 0.010)
 
-    ri_bear = compute_residual_income(COMPANY["bvps_0"], COMPANY["eps_proj"], COMPANY["dps_proj"], ke + 0.015, g - 0.010, COMPANY["sustainable_roe"] - 0.015)
-    ri_base = compute_residual_income(COMPANY["bvps_0"], COMPANY["eps_proj"], COMPANY["dps_proj"], ke, g, COMPANY["sustainable_roe"])
-    ri_bull = compute_residual_income(COMPANY["bvps_0"], COMPANY["eps_proj"], COMPANY["dps_proj"], ke - 0.015, g + 0.010, COMPANY["sustainable_roe"] + 0.015)
+    ri_bear = compute_residual_income(cfg["bvps_0"], cfg["eps_proj"], cfg["dps_proj"], ke + 0.015, g - 0.010, cfg["sustainable_roe"] - 0.015)
+    ri_base = compute_residual_income(cfg["bvps_0"], cfg["eps_proj"], cfg["dps_proj"], ke, g, cfg["sustainable_roe"])
+    ri_bull = compute_residual_income(cfg["bvps_0"], cfg["eps_proj"], cfg["dps_proj"], ke - 0.015, g + 0.010, cfg["sustainable_roe"] + 0.015)
 
-    jpb_bear = compute_justified_pb(COMPANY["bvps_0"], COMPANY["sustainable_roe"] - 0.015, ke + 0.015, g - 0.010)
-    jpb_base = compute_justified_pb(COMPANY["bvps_0"], COMPANY["sustainable_roe"], ke, g)
-    jpb_bull = compute_justified_pb(COMPANY["bvps_0"], COMPANY["sustainable_roe"] + 0.015, ke - 0.015, g + 0.010)
+    jpb_bear = compute_justified_pb(cfg["bvps_0"], cfg["sustainable_roe"] - 0.015, ke + 0.015, g - 0.010)
+    jpb_base = compute_justified_pb(cfg["bvps_0"], cfg["sustainable_roe"], ke, g)
+    jpb_bull = compute_justified_pb(cfg["bvps_0"], cfg["sustainable_roe"] + 0.015, ke - 0.015, g + 0.010)
 
-    pe_low = COMPANY["eps_proj"][0] * COMPANY["peer_pe_range"][0]
-    pe_high = COMPANY["eps_proj"][0] * COMPANY["peer_pe_range"][1]
+    pe_low = cfg["eps_proj"][0] * cfg["peer_pe_range"][0]
+    pe_high = cfg["eps_proj"][0] * cfg["peer_pe_range"][1]
     pe_mid = 0.5 * (pe_low + pe_high)
 
-    pb_low = COMPANY["bvps_0"] * COMPANY["peer_pb_range"][0]
-    pb_high = COMPANY["bvps_0"] * COMPANY["peer_pb_range"][1]
+    pb_low = cfg["bvps_0"] * cfg["peer_pb_range"][0]
+    pb_high = cfg["bvps_0"] * cfg["peer_pb_range"][1]
     pb_mid = 0.5 * (pb_low + pb_high)
 
     target_price = 0.40 * ri_base + 0.40 * ddm_base + 0.20 * jpb_base
@@ -197,8 +189,8 @@ def build_research_page():
         "Peer P/B Multiples": (pb_low, pb_mid, pb_high),
     }
 
-    generate_football_field(COMPANY, spot, ranges)
-    sens_df = generate_sensitivity_matrix(COMPANY)
+    generate_football_field(cfg, spot, ranges)
+    sens_df = generate_sensitivity_matrix(cfg)
     sens_table = format_md_table(sens_df, ["---", "---:", "---:", "---:", "---:", "---:"])
 
     summary_rows = [
@@ -209,11 +201,11 @@ def build_research_page():
     ]
     val_table = format_md_table(pd.DataFrame(summary_rows), ["---", "---:", "---:", "---:", "---:"])
 
-    pdf_path = os.path.join(OUTPUT_DIR, COMPANY["pdf_filename"])
+    pdf_path = os.path.join(OUTPUT_DIR, cfg["pdf_filename"])
     pdf_link = (
-        f"[Download Full Institutional Equity Research Report (PDF)](./{COMPANY['pdf_filename']})"
+        f"[Download Full Institutional Equity Research Report (PDF)](./{cfg['pdf_filename']})"
         if os.path.exists(pdf_path)
-        else f"*Full PDF report (`{COMPANY['pdf_filename']}`) scheduled for upload in this directory.*"
+        else f"*Full PDF report (`{cfg['pdf_filename']}`) scheduled for upload in this directory.*"
     )
 
     eat_tz = timezone(timedelta(hours=3))
@@ -221,12 +213,12 @@ def build_research_page():
 
     readme_text = (
         f"# Institutional Equity Research Desk\n\n"
-        f"## Active Coverage: {COMPANY['name']}\n\n"
+        f"## Active Coverage: {cfg['name']}\n\n"
         f"| Ticker | Rating | Current Price | 12M Target Price | Implied Upside | Cost of Equity | Terminal Growth |\n"
         f"| :--- | :---: | ---: | ---: | ---: | ---: | ---: |\n"
-        f"| `{COMPANY['ticker']}` | **{rating}** | {curr} {spot:,.2f} | **{curr} {target_price:,.2f}** | **{upside:+.1f}%** | {ke*100:.1f}% | {g*100:.1f}% |\n\n"
+        f"| `{cfg['ticker']}` | **{rating}** | {curr} {spot:,.2f} | **{curr} {target_price:,.2f}** | **{upside:+.1f}%** | {ke*100:.1f}% | {g*100:.1f}% |\n\n"
         f"> **Spot Price Feed:** {price_source} | **Last Refresh:** {now_eat}  \n"
-        f"> **Report Document:** {pdf_link}\n\n"
+        f"> **Report Document:** {pdf_link} | **Model Inputs:** [`kcb_inputs.csv`](./kcb_inputs.csv)\n\n"
         f"---\n\n"
         f"### 1. Valuation Synthesis & Football Field\n\n"
         f"{val_table}\n\n"
@@ -236,8 +228,8 @@ def build_research_page():
         f"Blended 50/50 Residual Income and Dividend Discount intrinsic value per share ({curr}):\n\n"
         f"{sens_table}\n\n"
         f"---\n\n"
-        f"### 3. Modeling Standards & Banking Valuation Notes\n"
-        f"* **Hybrid Architecture:** Fundamental earnings and dividend projections reflect point-in-time analyst forecasts from audited financial statements, while spot market price, implied upside, and rating refresh dynamically from the repository's regional price feed.\n"
+        f"### 3. Modeling Standards & Update Architecture\n"
+        f"* **Decoupled Data & Engine:** Fundamental forecasts reside in [`kcb_inputs.csv`](./kcb_inputs.csv) and regional share prices reside in [`ea_market_prices.csv`](../model-portfolio/ea_market_prices.csv). Updating either CSV automatically recalculates intrinsic values, implied upside, and charts via GitHub Actions.\n"
         f"* **Clean Surplus Accounting:** Projected book value per share evolves strictly via $`\\text{{BVPS}}_t = \\text{{BVPS}}_{{t-1}} + \\text{{EPS}}_t - \\text{{DPS}}_t`$.\n"
     )
 
@@ -247,4 +239,4 @@ def build_research_page():
 
 if __name__ == "__main__":
     build_research_page()
-    print("Equity research valuation summary and football field chart generated.")
+    print("Equity research valuation summary and football field chart generated cleanly.")

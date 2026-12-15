@@ -2,9 +2,14 @@ name: Update Market Dashboard
 
 on:
   schedule:
-    # Runs Monday to Friday at 18:00 UTC (21:00 EAT)
     - cron: "0 18 * * 1-5"
-  # Allows you to run the script manually anytime with one click
+  push:
+    branches:
+      - main
+    paths:
+      - "market-dashboard/uganda_bonds.csv"
+      - "model-portfolio/ea_market_prices.csv"
+      - "equity-research/kcb_inputs.csv"
   workflow_dispatch:
 
 permissions:
@@ -28,16 +33,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run market dashboard & model portfolio scripts
+      - name: Run all portfolio & research scripts
         run: |
           python market-dashboard/update_dashboard.py
           python model-portfolio/backtest_portfolio.py
+          python equity-research/valuation_sensitivity.py
 
       - name: Commit and push updated outputs
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add market-dashboard/README.md market-dashboard/market_snapshot.png model-portfolio/README.md model-portfolio/portfolio_tearsheet.png
-          git diff --staged --quiet || git commit -m "chore: automated daily market and EA portfolio update"
+          git add market-dashboard/README.md market-dashboard/market_snapshot.png model-portfolio/README.md model-portfolio/portfolio_tearsheet.png equity-research/README.md equity-research/valuation_football_field.png
+          git diff --staged --quiet || git commit -m "chore: automated market, portfolio, and equity research refresh"
           git push
-      
