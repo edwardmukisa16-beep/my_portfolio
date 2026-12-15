@@ -1,12 +1,12 @@
 # East Africa Macro, Commodity & Fixed Income Monitor
 
-> **Last Automated Refresh:** 2026-12-15 10:04 EAT (2026-12-15 07:04 UTC)  
+> **Last Automated Refresh:** 2026-12-15 10:43 EAT (2026-12-15 07:43 UTC)  
 > **Scope:** Regional FX (`UGX`, `KES`), Terms-of-Trade Commodities (`Brent Crude`, `Gold`), and Sovereign Yield Curves
 
 ## 1. Automated Macro & Commodity Commentary
 
-* **Brent Crude Oil ($85.06/bbl | 1M: -11.25%, YTD: +40.02%, 30D Vol: 45.1%):** Crude remains elevated on a year-to-date basis while pulling back over the past month. Because Uganda and Kenya are net importers of refined fuel, elevated crude prices widen the regional import bill, increase interbank USD demand, and transmit into transport and Energy, Fuel & Utilities (EFU) inflation—a key driver behind Bank of Uganda monetary tightening. Conversely, sustained oil prices above $80/bbl support long-term fiscal and upstream investment economics for Uganda's Lake Albert oil projects (Tilenga, Kingfisher, and EACOP).
-* **Gold Bullion ($3,716.30/oz | 1M: -4.37%, YTD: -14.17%, 30D Vol: 30.4%):** Spot gold is consolidating lower over the trailing 30 trading days against a backdrop of elevated US real yields and US Dollar strength. As gold is Uganda's largest single export earner by value and a core East African commodity export, price swings directly shape regional export receipts and current-account FX inflows—acting as a natural balance-of-payments counterweight to refined petroleum imports.
+* **Brent Crude Oil ($84.88/bbl | 1M: -11.44%, YTD: +39.72%, 30D Vol: 45.0%):** Crude remains elevated on a year-to-date basis while pulling back over the past month. Because Uganda and Kenya are net importers of refined fuel, elevated crude prices widen the regional import bill, increase interbank USD demand, and transmit into transport and Energy, Fuel & Utilities (EFU) inflation—a key driver behind Bank of Uganda monetary tightening. Conversely, sustained oil prices above $80/bbl support long-term fiscal and upstream investment economics for Uganda's Lake Albert oil projects (Tilenga, Kingfisher, and EACOP).
+* **Gold Bullion ($3,726.80/oz | 1M: -4.10%, YTD: -13.92%, 30D Vol: 30.5%):** Spot gold is consolidating lower over the trailing 30 trading days against a backdrop of elevated US real yields and US Dollar strength. As gold is Uganda's largest single export earner by value and a core East African commodity export, price swings directly shape regional export receipts and current-account FX inflows—acting as a natural balance-of-payments counterweight to refined petroleum imports.
 * **East African FX & Sovereign Curve (`USD/UGX` 4,331.2, YTD +20.82% | `USD/KES` 130.13, YTD +1.59%):** Regional currency trajectories (`KES/UGX` at `33.28`) reflect the tug-of-war between energy import outflows, commodity export receipts, and central bank liquidity management. On the domestic fixed-income side, Bank of Uganda 10-Year (`17.00%`) and 15-Year (`17.93%`) cut-off yields continue to offer substantial nominal carry to compensate investors for imported energy inflation and FX risk.
 
 ---
@@ -15,8 +15,8 @@
 
 | Asset | Category | Latest | 1D Change | 1M Change | YTD | 30D Ann. Vol |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Brent Crude | Energy (Import Driver) | $85.06 | +0.33% | -11.25% | +40.02% | 45.1% |
-| Gold | Precious Metals (Export Driver) | $3,716.30 | +0.72% | -4.37% | -14.17% | 30.4% |
+| Brent Crude | Energy (Import Driver) | $84.88 | +0.12% | -11.44% | +39.72% | 45.0% |
+| Gold | Precious Metals (Export Driver) | $3,726.80 | +1.01% | -4.10% | -13.92% | 30.5% |
 | USD / UGX | East Africa FX | 4,331.2 | +2.59% | +7.92% | +20.82% | 15.6% |
 | USD / KES | East Africa FX | 130.13 | +3.08% | +0.84% | +1.59% | 24.0% |
 | KES / UGX | East Africa FX | 33.28 | -0.47% | +7.02% | +18.93% | 27.2% |

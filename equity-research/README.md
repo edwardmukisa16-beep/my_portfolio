@@ -6,7 +6,7 @@
 | :--- | :---: | ---: | ---: | ---: | ---: | ---: |
 | `KCB (NSE / USE)` | **BUY** | KES 51.50 | **KES 72.30** | **+40.4%** | 16.5% | 6.0% |
 
-> **Spot Price Feed:** Regional Price Feed (`ea_market_prices.csv` as of 2026-12-15) | **Last Refresh:** 2026-12-15 10:40 EAT  
+> **Spot Price Feed:** Regional Price Feed (`ea_market_prices.csv` as of 2026-12-15) | **Last Refresh:** 2026-12-15 10:43 EAT  
 > **Report Document:** *Full PDF report (`KCB_Group_Equity_Research_2026.pdf`) scheduled for upload in this directory.* | **Model Inputs:** [`kcb_inputs.csv`](./kcb_inputs.csv)
 
 ---
