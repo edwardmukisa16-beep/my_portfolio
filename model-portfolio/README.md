@@ -1,18 +1,18 @@
 # East African Multi-Asset Model Portfolio (UGX)
 
-> **Last Automated Valuation:** 2026-12-15 16:36 EAT | **Live UGX/KES Cross-Rate:** `33.28` (Live Yahoo Finance `UGX/USD ÷ KES/USD`)  
+> **Last Automated Valuation:** 2026-12-15 16:41 EAT | **Live UGX/KES Cross-Rate:** `33.31` (Live Yahoo Finance `UGX/USD ÷ KES/USD`)  
 > **Governance:** [Read Full Investment Policy Statement (IPS)](./IPS.md)
 
 ## 1. Risk-Adjusted Performance Summary (UGX Base = 100.0M)
 
 | Metric | Model Portfolio | EAC Benchmark |
 | --- | ---: | ---: |
-| Ending NAV (UGX 100M Base) | UGX 122.24M | UGX 120.26M |
-| Cumulative Return (1Y) | +22.24% | +20.26% |
-| Annualized Return (CAGR) | +22.24% | +20.26% |
-| Annualized Volatility | 3.41% | 3.59% |
-| Sharpe Ratio (vs. 364D T-Bill) | 2.28 | — |
-| Sortino Ratio | 3.73 | — |
+| Ending NAV (UGX 100M Base) | UGX 122.26M | UGX 120.28M |
+| Cumulative Return (1Y) | +22.26% | +20.28% |
+| Annualized Return (CAGR) | +22.26% | +20.28% |
+| Annualized Volatility | 3.42% | 3.60% |
+| Sharpe Ratio (vs. 364D T-Bill) | 2.29 | — |
+| Sortino Ratio | 3.74 | — |
 | Maximum Drawdown | 0.00% | -0.18% |
 | Portfolio Beta vs. EAC Bench | 1.02 | 1.00 |
 | Information Ratio | +2.97 | — |
@@ -33,8 +33,8 @@
 | Stanbic Uganda Holdings (`SBU`) | USE (UGX) | 9.0% | 9.0% | +0 bps | +1.71% |
 | Bank of Baroda Uganda (`BOBU`) | USE (UGX) | 6.0% | 6.0% | +0 bps | +1.36% |
 | Safaricom PLC (`SCOM`) | NSE (KES) | 6.0% | 6.0% | +0 bps | +2.09% |
-| Equity Group Holdings (`EQTY`) | NSE (KES) | 5.0% | 5.0% | +0 bps | +1.85% |
-| KCB Group PLC (`KCB`) | NSE (KES) | 5.0% | 5.0% | +0 bps | +2.19% |
+| Equity Group Holdings (`EQTY`) | NSE (KES) | 5.0% | 5.0% | +0 bps | +1.86% |
+| KCB Group PLC (`KCB`) | NSE (KES) | 5.0% | 5.0% | +0 bps | +2.20% |
 | East African Breweries (`EABL`) | NSE (KES) | 4.0% | 4.0% | +0 bps | +1.39% |
 | BoU 15Y Treasury Bond (`BOU-15Y`) | BoU (UGX) | 25.0% | 25.0% | +0 bps | +4.14% |
 | BoU 10Y Treasury Bond (`BOU-10Y`) | BoU (UGX) | 20.0% | 20.0% | +0 bps | +3.15% |

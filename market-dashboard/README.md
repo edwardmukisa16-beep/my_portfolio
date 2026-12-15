@@ -1,12 +1,12 @@
 # East Africa Macro, Commodity & Fixed Income Monitor
 
-> **Last Automated Refresh:** 2026-12-15 16:36 EAT (2026-12-15 13:36 UTC)  
+> **Last Automated Refresh:** 2026-12-15 16:41 EAT (2026-12-15 13:41 UTC)  
 > **FX Quote Convention:** `Price Currency / Base Currency` — `UGX/USD` (UGX per 1 USD), `KES/USD` (KES per 1 USD), and `UGX/KES` (UGX per 1 KES).
 
 ## 1. Automated Macro & Crude Oil Commentary
 
 ### Crude Oil Trend & East African Macroeconomic Transmission
-* **Live Market Reading (`$82.67/bbl` | 1M: `-13.74%` | YTD: `+36.08%` | 30D Annualized Vol: `45.3%`):** Brent crude spot prices (quoted in **US Dollars per barrel**) are moderating over the trailing 30 trading days following extreme geopolitical volatility across 2026.
+* **Live Market Reading (`$82.87/bbl` | 1M: `-13.53%` | YTD: `+36.41%` | 30D Annualized Vol: `45.2%`):** Brent crude spot prices (quoted in **US Dollars per barrel**) are moderating over the trailing 30 trading days following extreme geopolitical volatility across 2026.
 * **Geopolitical Supply Shocks Abroad:** Global oil prices surged from the low-$60s/bbl at the start of 2026 toward peaks near $120/bbl following conflict in the Middle East, shipping disruptions in the **Strait of Hormuz** (which carries roughly 20% of global seaborne crude), and tanker restrictions in the Red Sea—before late-year global supply surplus expectations tempered prices back toward the mid-$80s/bbl.
 * **Imported Inflation & Domestic Pump Prices:** Because Uganda and Kenya are net importers of refined petroleum priced in USD, elevated international crude prices pass directly into local diesel, petrol, and transport costs. In Uganda, surging fuel prices drove annual **Energy, Fuel, and Utilities (EFU) inflation to 16.6%** and pushed headline inflation to **7.2%** in November 2026 (above the Bank of Uganda's 5.0% medium-term core target).
 * **FX Demand & Monetary Policy Tightening:** Higher petroleum import bills increase interbank USD demand—putting upward depreciation pressure on `UGX/USD` and `KES/USD`—and prompted the **Bank of Uganda** to tighten monetary policy (including a 225 bps emergency Central Bank Rate hike in October 2026), keeping domestic 3Y–20Y Treasury bond yields elevated between **15.9% and 17.9%**.
@@ -21,7 +21,7 @@
 
 | Asset | Category | Latest | 1D Change | 1M Change | YTD | 30D Ann. Vol |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Brent Crude | Global Energy (USD/Barrel) | $82.67/bbl | -2.49% | -13.74% | +36.08% | 45.3% |
+| Brent Crude | Global Energy (USD/Barrel) | $82.87/bbl | -2.25% | -13.53% | +36.41% | 45.2% |
 | UGX / USD | East Africa FX (UGX per USD) | 4,331.2 | +2.59% | +7.92% | +20.82% | 15.6% |
 | KES / USD | East Africa FX (KES per USD) | 130.13 | +3.08% | +0.84% | +1.59% | 24.0% |
 | UGX / KES | Regional Cross-Rate (UGX per KES) | 33.28 | -0.47% | +7.02% | +18.93% | 27.2% |
