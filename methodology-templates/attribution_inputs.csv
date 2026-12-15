@@ -1,0 +1,5 @@
+Asset_Sleeve,Portfolio_Weight,Benchmark_Weight,Portfolio_Return_Pct,Benchmark_Return_Pct,Notes
+Uganda Equities (USE),0.23,0.25,16.80,13.20,Outperformance via MTNU & SBU dividend carry vs USE ALSI
+Kenya Equities (NSE - UGX),0.22,0.20,34.10,36.10,Includes KES/UGX translation gain; slight lag vs NASI
+Uganda Sovereign Bonds,0.48,0.45,17.51,17.00,Overweight 15Y bond (17.93%) vs 10Y benchmark (17.00%)
+Uganda Money Market,0.07,0.10,13.25,13.25,Underweight 364D T-Bill cash drag in favor of duration
