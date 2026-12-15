@@ -18,7 +18,7 @@ The portfolio seeks to deliver consistent real total returns in UGX over a 3-to-
 * **Single-Issuer Concentration Caps:**
   * Maximum single equity position: **15.0%** of total NAV at rebalance.
   * Maximum single sovereign bond issue: **30.0%** of total NAV at rebalance.
-* **Cross-Border Currency Limit:** Non-UGX East African currency exposure (KES-denominated NSE equities) is capped at **30.0%** of total NAV to limit unhedged `KES/UGX` exchange-rate volatility.
+* **Cross-Border Currency Limit:** Non-UGX East African currency exposure (KES-denominated NSE equities) is capped at **30.0%** of total NAV to limit unhedged `UGX/KES` exchange-rate volatility.
 * **Prohibited Activities:** No leverage, short selling, unlisted private debt, or non-EAC offshore securities.
 
 ## 3. Strategic Asset Allocation (SAA) & Rebalancing Bands
@@ -38,11 +38,11 @@ The portfolio seeks to deliver consistent real total returns in UGX over a 3-to-
 | **Total Portfolio** | | | | **100.0%** | | |
 
 ## 4. Valuation, FX Translation & Rebalancing Policy
-* **Cross-Border FX Translation (`KES → UGX`):** Kenyan equities trade in KES on the Nairobi Securities Exchange and are marked-to-market in UGX using the live cross-rate $`\text{KES/UGX}_t = \frac{\text{USD/UGX}_t}{\text{USD/KES}_t}`$:
+* **Cross-Border FX Translation (`KES → UGX`):** Kenyan equities trade in KES on the Nairobi Securities Exchange and are marked-to-market in UGX using the live cross-rate $`\text{UGX/KES}_t = \frac{\text{UGX/USD}_t}{\text{KES/USD}_t}`$ (UGX per 1 KES):
 
 $$
-R_{\text{UGX},t} = (1 + R_{\text{KES},t}) \times \frac{\text{KES/UGX}_t}{\text{KES/UGX}_{t-1}} - 1
+R_{\text{UGX},t} = (1 + R_{\text{KES},t}) \times \frac{\text{UGX/KES}_t}{\text{UGX/KES}_{t-1}} - 1
 $$
 
-* **Return Frequency Convention:** Portfolio risk metrics are evaluated on monthly return intervals ($\sqrt{12}$ annualization) to avoid artificial volatility compression from thinly traded regional counters, while `KES/UGX` currency marks update daily via automated market feeds.
+* **Return Frequency Convention:** Portfolio risk metrics are evaluated on monthly return intervals ($\sqrt{12}$ annualization) to avoid artificial volatility compression from thinly traded regional counters, while `UGX/KES` currency marks update daily via automated market feeds.
 * **Rebalancing Schedule:** Calendar rebalancing occurs **quarterly** back to strategic target weights, applying `25 bps` friction to one-way turnover.

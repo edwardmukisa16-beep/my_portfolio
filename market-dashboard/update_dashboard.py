@@ -8,10 +8,9 @@ import yfinance as yf
 OUTPUT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 YF_ASSETS = {
-    "Brent Crude": {"ticker": "BZ=F", "category": "Energy (Import Driver)", "fmt": "${:,.2f}"},
-    "Gold": {"ticker": "GC=F", "category": "Precious Metals (Export Driver)", "fmt": "${:,.2f}"},
-    "USD / UGX": {"ticker": "UGX=X", "category": "East Africa FX", "fmt": "{:,.1f}"},
-    "USD / KES": {"ticker": "KES=X", "category": "East Africa FX", "fmt": "{:,.2f}"},
+    "Brent Crude": {"ticker": "BZ=F", "category": "Global Energy (USD/Barrel)", "fmt": "${:,.2f}/bbl"},
+    "UGX / USD": {"ticker": "UGX=X", "category": "East Africa FX (UGX per USD)", "fmt": "{:,.1f}"},
+    "KES / USD": {"ticker": "KES=X", "category": "East Africa FX (KES per USD)", "fmt": "{:,.2f}"},
 }
 
 FRED_YIELDS = {
@@ -68,7 +67,7 @@ def fetch_market_data():
     summary_rows = []
     series_map = {}
 
-    # 1. Fetch Regional Commodities & East African FX via Yahoo Finance
+    # 1. Fetch Brent Crude & East African FX via Yahoo Finance
     for name, meta in YF_ASSETS.items():
         try:
             hist = yf.Ticker(meta["ticker"]).history(period="1y")
@@ -81,15 +80,15 @@ def fetch_market_data():
         except Exception as exc:
             print(f"Skipping {name} ({meta['ticker']}): {exc}")
 
-    # 2. Derive KES / UGX Cross-Rate Series
-    if "USD / UGX" in series_map and "USD / KES" in series_map:
+    # 2. Derive UGX / KES Cross-Rate (UGX per 1 KES, making UGX the price currency)
+    if "UGX / USD" in series_map and "KES / USD" in series_map:
         fx_df = pd.DataFrame({
-            "ugx": series_map["USD / UGX"],
-            "kes": series_map["USD / KES"],
+            "ugx_per_usd": series_map["UGX / USD"],
+            "kes_per_usd": series_map["KES / USD"],
         }).ffill().dropna()
-        kes_ugx = fx_df["ugx"] / fx_df["kes"]
-        series_map["KES / UGX"] = kes_ugx
-        summary_rows.append(compute_metrics("KES / UGX", "East Africa FX", kes_ugx, "{:,.2f}", is_yield=False))
+        ugx_per_kes = fx_df["ugx_per_usd"] / fx_df["kes_per_usd"]
+        series_map["UGX / KES"] = ugx_per_kes
+        summary_rows.append(compute_metrics("UGX / KES", "Regional Cross-Rate (UGX per KES)", ugx_per_kes, "{:,.2f}", is_yield=False))
 
     # 3. Fetch US Treasury Term Structure (3Y, 10Y, 20Y) as Global Risk-Free Benchmark
     for name, fred_id in FRED_YIELDS.items():
@@ -119,53 +118,43 @@ def load_uganda_bonds():
 
 def generate_macro_commentary(df, ug_bonds):
     lookup = df.set_index("Asset").to_dict(orient="index")
-    bullets = []
+    sections = []
 
-    # 1. Brent Crude Commentary
+    # 1. Detailed Brent Crude Oil Trend & East African Transmission Analysis
     if "Brent Crude" in lookup:
         b = lookup["Brent Crude"]
-        direction = "elevated" if b["chg_ytd_num"] > 5 else ("softer" if b["chg_ytd_num"] < -5 else "range-bound")
-        near_term = "rebounding" if b["chg_1m_num"] > 0 else "pulling back"
-        bullets.append(
-            f"* **Brent Crude Oil ({b['Latest']}/bbl | 1M: {b['1M Change']}, YTD: {b['YTD']}, 30D Vol: {b['30D Ann. Vol']}):** "
-            f"Crude remains {direction} on a year-to-date basis while {near_term} over the past month. "
-            f"Because Uganda and Kenya are net importers of refined fuel, elevated crude prices widen the regional import bill, "
-            f"increase interbank USD demand, and transmit into transport and Energy, Fuel & Utilities (EFU) inflation—a key driver behind "
-            f"Bank of Uganda monetary tightening. Conversely, sustained oil prices above $80/bbl support long-term fiscal and upstream investment "
-            f"economics for Uganda's Lake Albert oil projects (Tilenga, Kingfisher, and EACOP)."
+        near_term = "rebounding" if b["chg_1m_num"] > 0 else "moderating"
+        sections.append(
+            f"### Crude Oil Trend & East African Macroeconomic Transmission\n"
+            f"* **Live Market Reading (`{b['Latest']}` | 1M: `{b['1M Change']}` | YTD: `{b['YTD']}` | 30D Annualized Vol: `{b['30D Ann. Vol']}`):** "
+            f"Brent crude spot prices (quoted in **US Dollars per barrel**) are {near_term} over the trailing 30 trading days following extreme geopolitical volatility across 2026.\n"
+            f"* **Geopolitical Supply Shocks Abroad:** Global oil prices surged from the low-$60s/bbl at the start of 2026 toward peaks near $120/bbl following conflict in the Middle East, shipping disruptions in the **Strait of Hormuz** (which carries roughly 20% of global seaborne crude), and tanker restrictions in the Red Sea—before late-year global supply surplus expectations tempered prices back toward the mid-$80s/bbl.\n"
+            f"* **Imported Inflation & Domestic Pump Prices:** Because Uganda and Kenya are net importers of refined petroleum priced in USD, elevated international crude prices pass directly into local diesel, petrol, and transport costs. In Uganda, surging fuel prices drove annual **Energy, Fuel, and Utilities (EFU) inflation to 16.6%** and pushed headline inflation to **7.2%** in November 2026 (above the Bank of Uganda's 5.0% medium-term core target).\n"
+            f"* **FX Demand & Monetary Policy Tightening:** Higher petroleum import bills increase interbank USD demand—putting upward depreciation pressure on `UGX/USD` and `KES/USD`—and prompted the **Bank of Uganda** to tighten monetary policy (including a 225 bps emergency Central Bank Rate hike in October 2026), keeping domestic 3Y–20Y Treasury bond yields elevated between **15.9% and 17.9%**.\n"
+            f"* **Long-Term Upstream Offset:** While elevated oil prices strain near-term inflation and the trade deficit, sustained crude prices above $80/bbl strengthen long-term commercial project economics for Uganda's Lake Albert upstream developments (**Tilenga, Kingfisher, and EACOP**)."
         )
 
-    # 2. Gold Commentary
-    if "Gold" in lookup:
-        g = lookup["Gold"]
-        trend_word = "advancing" if g["chg_1m_num"] > 0 else "consolidating lower"
-        bullets.append(
-            f"* **Gold Bullion ({g['Latest']}/oz | 1M: {g['1M Change']}, YTD: {g['YTD']}, 30D Vol: {g['30D Ann. Vol']}):** "
-            f"Spot gold is {trend_word} over the trailing 30 trading days against a backdrop of elevated US real yields and US Dollar strength. "
-            f"As gold is Uganda's largest single export earner by value and a core East African commodity export, price swings directly shape "
-            f"regional export receipts and current-account FX inflows—acting as a natural balance-of-payments counterweight to refined petroleum imports."
-        )
-
-    # 3. Regional FX & Sovereign Curve Synthesis
-    if "USD / UGX" in lookup and "USD / KES" in lookup:
-        ugx = lookup["USD / UGX"]
-        kes = lookup["USD / KES"]
-        cross_str = f" (`KES/UGX` at `{lookup['KES / UGX']['Latest']}`)" if "KES / UGX" in lookup else ""
+    # 2. Regional FX & Sovereign Fixed Income Synthesis
+    if "UGX / USD" in lookup and "KES / USD" in lookup:
+        ugx = lookup["UGX / USD"]
+        kes = lookup["KES / USD"]
+        cross_str = f" (`UGX/KES` at `{lookup['UGX / KES']['Latest']}` UGX per KES)" if "UGX / KES" in lookup else ""
         curve_note = ""
         if not ug_bonds.empty:
             y10 = ug_bonds.loc[ug_bonds["Maturity_Years"] == 10, "Yield_Pct"]
             y15 = ug_bonds.loc[ug_bonds["Maturity_Years"] == 15, "Yield_Pct"]
             if not y10.empty and not y15.empty:
                 curve_note = (
-                    f" On the domestic fixed-income side, Bank of Uganda 10-Year (`{y10.iloc[0]:.2f}%`) and 15-Year (`{y15.iloc[0]:.2f}%`) "
-                    f"cut-off yields continue to offer substantial nominal carry to compensate investors for imported energy inflation and FX risk."
+                    f" On the domestic fixed-income curve, Bank of Uganda 10-Year (`{y10.iloc[0]:.2f}%`) and 15-Year (`{y15.iloc[0]:.2f}%`) "
+                    f"cut-off yields provide substantial nominal carry to compensate investors for imported fuel inflation and currency volatility."
                 )
-        bullets.append(
-            f"* **East African FX & Sovereign Curve (`USD/UGX` {ugx['Latest']}, YTD {ugx['YTD']} | `USD/KES` {kes['Latest']}, YTD {kes['YTD']}):** "
-            f"Regional currency trajectories{cross_str} reflect the tug-of-war between energy import outflows, commodity export receipts, and central bank liquidity management.{curve_note}"
+        sections.append(
+            f"### Regional Currency (`UGX/USD`, `KES/USD`, `UGX/KES`) & Yield Curve Dynamics\n"
+            f"* **Spot Exchange Rates (`UGX/USD` {ugx['Latest']}, YTD {ugx['YTD']} | `KES/USD` {kes['Latest']}, YTD {kes['YTD']}):** "
+            f"East African currency movements{cross_str} reflect the balance between USD outflows for refined petroleum imports, regional export receipts, and central bank liquidity interventions.{curve_note}"
         )
 
-    return "\n".join(bullets)
+    return "\n\n".join(sections)
 
 
 def generate_chart(df, series_map, ug_bonds):
@@ -176,48 +165,59 @@ def generate_chart(df, series_map, ug_bonds):
     fig, axes = plt.subplots(3, 2, figsize=(13.5, 11), dpi=180)
     fig.patch.set_facecolor("white")
 
-    # Panel 1: East Africa Commodity Drivers (Brent Crude vs. Gold, Base = 100)
+    # Panel 1: Brent Crude Spot Price in USD per Barrel (Actual Price Scale)
     ax1 = axes[0, 0]
-    colors_p1 = {"Brent Crude": "#0F766E", "Gold": "#D97706"}
-    for asset, color in colors_p1.items():
-        if asset in series_map:
-            s = series_map[asset]
-            norm = (s / s.iloc[0]) * 100
-            ax1.plot(norm.index, norm.values, label=asset, color=color, linewidth=1.9)
-    ax1.axhline(100, color="#94A3B8", linestyle=":", linewidth=1.0)
-    ax1.set_title("EA Terms-of-Trade Drivers: Brent Crude vs. Gold (Base = 100)", fontsize=10.2, fontweight="bold", loc="left", pad=10)
+    if "Brent Crude" in series_map:
+        s_oil = series_map["Brent Crude"]
+        mean_oil = float(s_oil.mean())
+        ax1.plot(s_oil.index, s_oil.values, color="#0F766E", linewidth=2.0, label="Brent Crude Spot ($/bbl)")
+        ax1.fill_between(s_oil.index, s_oil.values, s_oil.min() * 0.96, color="#0F766E", alpha=0.12)
+        ax1.axhline(mean_oil, color="#D97706", linestyle="--", linewidth=1.2, label=f"1Y Average (${mean_oil:.2f}/bbl)")
+        ax1.set_ylabel("Spot Price (USD / Barrel)", fontsize=8.5)
+    ax1.set_title("Brent Crude Oil Spot Price (USD / Barrel, 1Y)", fontsize=10.2, fontweight="bold", loc="left", pad=10)
     ax1.grid(True, linestyle="--", alpha=0.4, color="#CBD5E1")
     ax1.spines[["top", "right"]].set_visible(False)
     ax1.legend(frameon=False, fontsize=8.5, loc="upper left")
 
-    # Panel 2: East African FX (Dual Axis: USD/UGX & USD/KES)
+    # Panel 2: East African FX Monitor (UGX/USD & KES/USD)
     ax2 = axes[0, 1]
-    if "USD / UGX" in series_map:
-        s_ugx = series_map["USD / UGX"]
-        l1 = ax2.plot(s_ugx.index, s_ugx.values, color="#1D4ED8", linewidth=1.8, label="USD/UGX (Left)")
-        ax2.set_ylabel("UGX", color="#1D4ED8", fontsize=8.5)
+    if "UGX / USD" in series_map:
+        s_ugx = series_map["UGX / USD"]
+        l1 = ax2.plot(s_ugx.index, s_ugx.values, color="#1D4ED8", linewidth=1.8, label="UGX/USD (Left)")
+        ax2.set_ylabel("UGX per 1 USD", color="#1D4ED8", fontsize=8.5)
         ax2.tick_params(axis="y", labelcolor="#1D4ED8", labelsize=8)
-    if "USD / KES" in series_map:
+    if "KES / USD" in series_map:
         ax2_r = ax2.twinx()
-        s_kes = series_map["USD / KES"]
-        l2 = ax2_r.plot(s_kes.index, s_kes.values, color="#DC2626", linewidth=1.6, linestyle="--", label="USD/KES (Right)")
-        ax2_r.set_ylabel("KES", color="#DC2626", fontsize=8.5)
+        s_kes = series_map["KES / USD"]
+        l2 = ax2_r.plot(s_kes.index, s_kes.values, color="#DC2626", linewidth=1.6, linestyle="--", label="KES/USD (Right)")
+        ax2_r.set_ylabel("KES per 1 USD", color="#DC2626", fontsize=8.5)
         ax2_r.tick_params(axis="y", labelcolor="#DC2626", labelsize=8)
         ax2_r.spines["top"].set_visible(False)
-        lines = (l1 if "USD / UGX" in series_map else []) + l2
+        lines = (l1 if "UGX / USD" in series_map else []) + l2
         labels = [l.get_label() for l in lines]
         ax2.legend(lines, labels, frameon=False, fontsize=8.5, loc="upper left")
-    ax2.set_title("East African Currency Monitor (1Y Spot)", fontsize=10.2, fontweight="bold", loc="left", pad=10)
+    ax2.set_title("East African FX Monitor: UGX/USD & KES/USD (1Y Spot)", fontsize=10.2, fontweight="bold", loc="left", pad=10)
     ax2.grid(True, linestyle="--", alpha=0.4, color="#CBD5E1")
     ax2.spines["top"].set_visible(False)
 
-    # Panel 3: Bank of Uganda Treasury Bond Yield Curve (3Y, 10Y, 15Y, 20Y)
+    # Panel 3: Regional Cross-Rate UGX / KES (UGX as Price Currency)
     ax3 = axes[1, 0]
+    if "UGX / KES" in series_map:
+        s_cross = series_map["UGX / KES"]
+        ax3.plot(s_cross.index, s_cross.values, color="#4F46E5", linewidth=1.8)
+        ax3.fill_between(s_cross.index, s_cross.values, s_cross.min() * 0.99, color="#6366F1", alpha=0.14)
+        ax3.set_ylabel("UGX per 1 KES", fontsize=8.5)
+    ax3.set_title("Regional Cross-Rate: UGX / KES (UGX per 1 KES)", fontsize=10.2, fontweight="bold", loc="left", pad=10)
+    ax3.grid(True, linestyle="--", alpha=0.4, color="#CBD5E1")
+    ax3.spines[["top", "right"]].set_visible(False)
+
+    # Panel 4: Bank of Uganda Treasury Bond Yield Curve (3Y, 10Y, 15Y, 20Y)
+    ax4 = axes[1, 1]
     if not ug_bonds.empty:
         ug_sorted = ug_bonds.sort_values("Maturity_Years")
-        ax3.plot(ug_sorted["Maturity_Years"], ug_sorted["Yield_Pct"], color="#0F766E", linewidth=2.2, marker="o", markersize=6)
+        ax4.plot(ug_sorted["Maturity_Years"], ug_sorted["Yield_Pct"], color="#0F766E", linewidth=2.2, marker="o", markersize=6)
         for _, row in ug_sorted.iterrows():
-            ax3.annotate(
+            ax4.annotate(
                 f"{row['Tenor']}\n({row['Yield_Pct']:.2f}%)",
                 (row["Maturity_Years"], row["Yield_Pct"]),
                 textcoords="offset points",
@@ -227,34 +227,26 @@ def generate_chart(df, series_map, ug_bonds):
                 fontweight="bold" if row["Maturity_Years"] in [3, 10, 15, 20] else "normal",
                 color="#0F172A",
             )
-        ax3.set_ylim(ug_sorted["Yield_Pct"].min() - 1.0, ug_sorted["Yield_Pct"].max() + 1.5)
-        ax3.set_xlim(0, ug_sorted["Maturity_Years"].max() + 2)
-        ax3.set_xlabel("Maturity (Years)", fontsize=8.5)
-    ax3.set_title("Bank of Uganda Benchmark Bond Curve (%)", fontsize=10.2, fontweight="bold", loc="left", pad=10)
-    ax3.grid(True, linestyle="--", alpha=0.4, color="#CBD5E1")
-    ax3.spines[["top", "right"]].set_visible(False)
+        ax4.set_ylim(ug_sorted["Yield_Pct"].min() - 1.0, ug_sorted["Yield_Pct"].max() + 1.5)
+        ax4.set_xlim(0, ug_sorted["Maturity_Years"].max() + 2)
+        ax4.set_xlabel("Maturity (Years)", fontsize=8.5)
+        ax4.set_ylabel("Cut-Off Yield (%)", fontsize=8.5)
+    ax4.set_title("Bank of Uganda Benchmark Bond Curve (%)", fontsize=10.2, fontweight="bold", loc="left", pad=10)
+    ax4.grid(True, linestyle="--", alpha=0.4, color="#CBD5E1")
+    ax4.spines[["top", "right"]].set_visible(False)
 
-    # Panel 4: US Treasury Yields (Global Rate & Gold Opportunity-Cost Benchmark)
-    ax4 = axes[1, 1]
+    # Panel 5: US Treasury Yields (Global Risk-Free Benchmark)
+    ax5 = axes[2, 0]
     us_colors = {"US 3Y Yield": "#0284C7", "US 10Y Yield": "#1E293B", "US 20Y Yield": "#B91C1C"}
     for label, color in us_colors.items():
         if label in series_map:
             s_y = series_map[label]
-            ax4.plot(s_y.index, s_y.values, label=label, color=color, linewidth=1.7)
-    ax4.set_title("US Treasury Benchmark Yields: 3Y, 10Y & 20Y (%)", fontsize=10.2, fontweight="bold", loc="left", pad=10)
-    ax4.grid(True, linestyle="--", alpha=0.4, color="#CBD5E1")
-    ax4.spines[["top", "right"]].set_visible(False)
-    ax4.legend(frameon=False, fontsize=8.5, loc="upper left")
-
-    # Panel 5: Regional Cross-Rate KES / UGX
-    ax5 = axes[2, 0]
-    if "KES / UGX" in series_map:
-        s_cross = series_map["KES / UGX"]
-        ax5.plot(s_cross.index, s_cross.values, color="#4F46E5", linewidth=1.8)
-        ax5.fill_between(s_cross.index, s_cross.values, s_cross.min() * 0.99, color="#6366F1", alpha=0.14)
-    ax5.set_title("Regional Cross-Rate: KES / UGX (1Y Spot)", fontsize=10.2, fontweight="bold", loc="left", pad=10)
+            ax5.plot(s_y.index, s_y.values, label=label, color=color, linewidth=1.7)
+    ax5.set_ylabel("Yield (%)", fontsize=8.5)
+    ax5.set_title("US Treasury Benchmark Yields: 3Y, 10Y & 20Y (%)", fontsize=10.2, fontweight="bold", loc="left", pad=10)
     ax5.grid(True, linestyle="--", alpha=0.4, color="#CBD5E1")
     ax5.spines[["top", "right"]].set_visible(False)
+    ax5.legend(frameon=False, fontsize=8.5, loc="upper left")
 
     # Panel 6: 30-Day Annualized Realized Volatility
     ax6 = axes[2, 1]
@@ -314,21 +306,21 @@ def write_markdown(df, ug_bonds):
     readme_content = (
         f"# East Africa Macro, Commodity & Fixed Income Monitor\n\n"
         f"> **Last Automated Refresh:** {now_eat} ({now_utc})  \n"
-        f"> **Scope:** Regional FX (`UGX`, `KES`), Terms-of-Trade Commodities (`Brent Crude`, `Gold`), and Sovereign Yield Curves\n\n"
-        f"## 1. Automated Macro & Commodity Commentary\n\n"
+        f"> **FX Quote Convention:** `Price Currency / Base Currency` — `UGX/USD` (UGX per 1 USD), `KES/USD` (KES per 1 USD), and `UGX/KES` (UGX per 1 KES).\n\n"
+        f"## 1. Automated Macro & Crude Oil Commentary\n\n"
         f"{commentary_block}\n\n"
         f"---\n\n"
-        f"## 2. Live Commodity, Regional FX & Benchmark Yield Monitor\n\n"
+        f"## 2. Live Energy, Regional FX & Benchmark Yield Monitor\n\n"
         f"{live_table}\n\n"
         f"---\n\n"
         f"{ug_section}"
         f"## 3. Regional Visuals & Term Structure\n\n"
         f"![Market Dashboard Snapshot](./market_snapshot.png)\n\n"
         f"---\n\n"
-        f"### Methodology Notes\n"
-        f"* **Terms-of-Trade Selection:** Tracks **Brent Crude** (Uganda/Kenya refined petroleum import cost & inflation driver) and **Gold** (Uganda's top export earner & current-account FX buffer), removing unrelated US equity indices.\n"
+        f"### Methodology & Scale Conventions\n"
+        f"* **Brent Crude Scale (`USD / Barrel`):** Plotted in actual international spot prices per barrel (`$/bbl`), not physical import volume, to directly track imported petroleum cost pressure.\n"
+        f"* **East African FX Convention:** `UGX/USD`, `KES/USD`, and `UGX/KES` express the number of price-currency units per `1` unit of base currency (`UGX/KES = UGX/USD ÷ KES/USD`).\n"
         f"* **Uganda Government Yield Curve:** Primary market cut-off yields across benchmark maturities (3Y, 10Y, 15Y, and 20Y) sourced from Bank of Uganda auction releases.\n"
-        f"* **Global Rate Benchmark:** Daily US Treasury yields (`DGS3`, `DGS10`, `DGS20` via FRED) serve as the global risk-free rate and USD opportunity-cost reference.\n"
         f"* **Realized Volatility:** 30-trading-day standard deviation of daily logarithmic returns annualized by $\\sqrt{{252}}$.\n"
     )
 
@@ -343,6 +335,6 @@ if __name__ == "__main__":
     if not summary_df.empty:
         generate_chart(summary_df, price_series, ug_df)
         write_markdown(summary_df, ug_df)
-        print("East Africa dashboard and commentary updated successfully.")
+        print("East Africa dashboard updated successfully.")
     else:
         raise RuntimeError("No market data retrieved; aborting README overwrite.")

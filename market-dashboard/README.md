@@ -1,25 +1,30 @@
 # East Africa Macro, Commodity & Fixed Income Monitor
 
-> **Last Automated Refresh:** 2026-12-15 10:43 EAT (2026-12-15 07:43 UTC)  
-> **Scope:** Regional FX (`UGX`, `KES`), Terms-of-Trade Commodities (`Brent Crude`, `Gold`), and Sovereign Yield Curves
+> **Last Automated Refresh:** 2026-12-15 16:30 EAT (2026-12-15 13:30 UTC)  
+> **FX Quote Convention:** `Price Currency / Base Currency` — `UGX/USD` (UGX per 1 USD), `KES/USD` (KES per 1 USD), and `UGX/KES` (UGX per 1 KES).
 
-## 1. Automated Macro & Commodity Commentary
+## 1. Automated Macro & Crude Oil Commentary
 
-* **Brent Crude Oil ($84.88/bbl | 1M: -11.44%, YTD: +39.72%, 30D Vol: 45.0%):** Crude remains elevated on a year-to-date basis while pulling back over the past month. Because Uganda and Kenya are net importers of refined fuel, elevated crude prices widen the regional import bill, increase interbank USD demand, and transmit into transport and Energy, Fuel & Utilities (EFU) inflation—a key driver behind Bank of Uganda monetary tightening. Conversely, sustained oil prices above $80/bbl support long-term fiscal and upstream investment economics for Uganda's Lake Albert oil projects (Tilenga, Kingfisher, and EACOP).
-* **Gold Bullion ($3,726.80/oz | 1M: -4.10%, YTD: -13.92%, 30D Vol: 30.5%):** Spot gold is consolidating lower over the trailing 30 trading days against a backdrop of elevated US real yields and US Dollar strength. As gold is Uganda's largest single export earner by value and a core East African commodity export, price swings directly shape regional export receipts and current-account FX inflows—acting as a natural balance-of-payments counterweight to refined petroleum imports.
-* **East African FX & Sovereign Curve (`USD/UGX` 4,331.2, YTD +20.82% | `USD/KES` 130.13, YTD +1.59%):** Regional currency trajectories (`KES/UGX` at `33.28`) reflect the tug-of-war between energy import outflows, commodity export receipts, and central bank liquidity management. On the domestic fixed-income side, Bank of Uganda 10-Year (`17.00%`) and 15-Year (`17.93%`) cut-off yields continue to offer substantial nominal carry to compensate investors for imported energy inflation and FX risk.
+### Crude Oil Trend & East African Macroeconomic Transmission
+* **Live Market Reading (`$82.64/bbl` | 1M: `-13.77%` | YTD: `+36.03%` | 30D Annualized Vol: `45.3%`):** Brent crude spot prices (quoted in **US Dollars per barrel**) are moderating over the trailing 30 trading days following extreme geopolitical volatility across 2026.
+* **Geopolitical Supply Shocks Abroad:** Global oil prices surged from the low-$60s/bbl at the start of 2026 toward peaks near $120/bbl following conflict in the Middle East, shipping disruptions in the **Strait of Hormuz** (which carries roughly 20% of global seaborne crude), and tanker restrictions in the Red Sea—before late-year global supply surplus expectations tempered prices back toward the mid-$80s/bbl.
+* **Imported Inflation & Domestic Pump Prices:** Because Uganda and Kenya are net importers of refined petroleum priced in USD, elevated international crude prices pass directly into local diesel, petrol, and transport costs. In Uganda, surging fuel prices drove annual **Energy, Fuel, and Utilities (EFU) inflation to 16.6%** and pushed headline inflation to **7.2%** in November 2026 (above the Bank of Uganda's 5.0% medium-term core target).
+* **FX Demand & Monetary Policy Tightening:** Higher petroleum import bills increase interbank USD demand—putting upward depreciation pressure on `UGX/USD` and `KES/USD`—and prompted the **Bank of Uganda** to tighten monetary policy (including a 225 bps emergency Central Bank Rate hike in October 2026), keeping domestic 3Y–20Y Treasury bond yields elevated between **15.9% and 17.9%**.
+* **Long-Term Upstream Offset:** While elevated oil prices strain near-term inflation and the trade deficit, sustained crude prices above $80/bbl strengthen long-term commercial project economics for Uganda's Lake Albert upstream developments (**Tilenga, Kingfisher, and EACOP**).
+
+### Regional Currency (`UGX/USD`, `KES/USD`, `UGX/KES`) & Yield Curve Dynamics
+* **Spot Exchange Rates (`UGX/USD` 4,331.2, YTD +20.82% | `KES/USD` 130.13, YTD +1.59%):** East African currency movements (`UGX/KES` at `33.28` UGX per KES) reflect the balance between USD outflows for refined petroleum imports, regional export receipts, and central bank liquidity interventions. On the domestic fixed-income curve, Bank of Uganda 10-Year (`17.00%`) and 15-Year (`17.93%`) cut-off yields provide substantial nominal carry to compensate investors for imported fuel inflation and currency volatility.
 
 ---
 
-## 2. Live Commodity, Regional FX & Benchmark Yield Monitor
+## 2. Live Energy, Regional FX & Benchmark Yield Monitor
 
 | Asset | Category | Latest | 1D Change | 1M Change | YTD | 30D Ann. Vol |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Brent Crude | Energy (Import Driver) | $84.88 | +0.12% | -11.44% | +39.72% | 45.0% |
-| Gold | Precious Metals (Export Driver) | $3,726.80 | +1.01% | -4.10% | -13.92% | 30.5% |
-| USD / UGX | East Africa FX | 4,331.2 | +2.59% | +7.92% | +20.82% | 15.6% |
-| USD / KES | East Africa FX | 130.13 | +3.08% | +0.84% | +1.59% | 24.0% |
-| KES / UGX | East Africa FX | 33.28 | -0.47% | +7.02% | +18.93% | 27.2% |
+| Brent Crude | Global Energy (USD/Barrel) | $82.64/bbl | -2.52% | -13.77% | +36.03% | 45.3% |
+| UGX / USD | East Africa FX (UGX per USD) | 4,331.2 | +2.59% | +7.92% | +20.82% | 15.6% |
+| KES / USD | East Africa FX (KES per USD) | 130.13 | +3.08% | +0.84% | +1.59% | 24.0% |
+| UGX / KES | Regional Cross-Rate (UGX per KES) | 33.28 | -0.47% | +7.02% | +18.93% | 27.2% |
 | US 3Y Yield | Global Rate Benchmark | 4.72% | -3 bps | -2 bps | +117 bps | 24.0% |
 | US 10Y Yield | Global Rate Benchmark | 4.88% | -5 bps | -10 bps | +69 bps | 19.1% |
 | US 20Y Yield | Global Rate Benchmark | 5.30% | -5 bps | -9 bps | +49 bps | 14.8% |
@@ -45,8 +50,8 @@
 
 ---
 
-### Methodology Notes
-* **Terms-of-Trade Selection:** Tracks **Brent Crude** (Uganda/Kenya refined petroleum import cost & inflation driver) and **Gold** (Uganda's top export earner & current-account FX buffer), removing unrelated US equity indices.
+### Methodology & Scale Conventions
+* **Brent Crude Scale (`USD / Barrel`):** Plotted in actual international spot prices per barrel (`$/bbl`), not physical import volume, to directly track imported petroleum cost pressure.
+* **East African FX Convention:** `UGX/USD`, `KES/USD`, and `UGX/KES` express the number of price-currency units per `1` unit of base currency (`UGX/KES = UGX/USD ÷ KES/USD`).
 * **Uganda Government Yield Curve:** Primary market cut-off yields across benchmark maturities (3Y, 10Y, 15Y, and 20Y) sourced from Bank of Uganda auction releases.
-* **Global Rate Benchmark:** Daily US Treasury yields (`DGS3`, `DGS10`, `DGS20` via FRED) serve as the global risk-free rate and USD opportunity-cost reference.
 * **Realized Volatility:** 30-trading-day standard deviation of daily logarithmic returns annualized by $\sqrt{252}$.

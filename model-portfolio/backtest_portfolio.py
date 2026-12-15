@@ -29,16 +29,16 @@ def get_live_kes_ugx(fallback_rate):
         if not ugx.empty and not kes.empty:
             return float(ugx.iloc[-1]) / float(kes.iloc[-1]), True
     except Exception as exc:
-        print(f"Using stored KES/UGX rate (live FX fallback): {exc}")
+        print(f"Using stored UGX/KES rate (live FX fallback): {exc}")
     return float(fallback_rate), False
 
 
 def build_ugx_return_matrix(holdings, prices):
     df = prices.copy()
-    live_cross, is_live = get_live_kes_ugx(df["KES_UGX"].iloc[-1])
-    df.iloc[-1, df.columns.get_loc("KES_UGX")] = live_cross
+    live_cross, is_live = get_live_kes_ugx(df["UGX_KES"].iloc[-1])
+    df.iloc[-1, df.columns.get_loc("UGX_KES")] = live_cross
 
-    fx_ret = df["KES_UGX"].pct_change().fillna(0.0)
+    fx_ret = df["UGX_KES"].pct_change().fillna(0.0)
     ret_matrix = pd.DataFrame(index=df.index)
 
     for _, row in holdings.iterrows():
@@ -249,7 +249,7 @@ def format_md_table(df, alignments):
 def write_readme(metrics_df, holdings, w_df, contrib, live_cross, is_live):
     eat_tz = timezone(timedelta(hours=3))
     now_eat = datetime.now(eat_tz).strftime("%Y-%m-%d %H:%M EAT")
-    fx_source = "Live Yahoo Finance `USD/UGX ÷ USD/KES`" if is_live else "Stored Cross-Rate"
+    fx_source = "Live Yahoo Finance `UGX/USD ÷ KES/USD`" if is_live else "Stored Cross-Rate"
 
     perf_table = format_md_table(metrics_df, ["---", "---:", "---:"])
 
@@ -271,7 +271,7 @@ def write_readme(metrics_df, holdings, w_df, contrib, live_cross, is_live):
 
     readme_text = (
         f"# East African Multi-Asset Model Portfolio (UGX)\n\n"
-        f"> **Last Automated Valuation:** {now_eat} | **Live KES/UGX Cross-Rate:** `{live_cross:.2f}` ({fx_source})  \n"
+        f"> **Last Automated Valuation:** {now_eat} | **Live UGX/KES Cross-Rate:** `{live_cross:.2f}` ({fx_source})  \n"
         f"> **Governance:** [Read Full Investment Policy Statement (IPS)](./IPS.md)\n\n"
         f"## 1. Risk-Adjusted Performance Summary (UGX Base = 100.0M)\n\n"
         f"{perf_table}\n\n"
