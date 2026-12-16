@@ -1,18 +1,18 @@
 # East African Multi-Asset Model Portfolio (UGX)
 
-> **Last Automated Valuation:** 2026-12-16 11:19 EAT | **Live UGX/KES Cross-Rate:** `33.34` (Live Yahoo Finance `UGX/USD ÷ KES/USD`)  
+> **Last Automated Valuation:** 2026-12-17 02:44 EAT | **Live UGX/KES Cross-Rate:** `33.36` (Live Yahoo Finance `UGX/USD ÷ KES/USD`)  
 > **Governance:** [Read Full Investment Policy Statement (IPS)](./IPS.md)
 
 ## 1. Risk-Adjusted Performance Summary (UGX Base = 100.0M)
 
 | Metric | Model Portfolio | EAC Benchmark |
 | --- | ---: | ---: |
-| Ending NAV (UGX 100M Base) | UGX 122.28M | UGX 120.30M |
-| Cumulative Return (1Y) | +22.28% | +20.30% |
-| Annualized Return (CAGR) | +22.28% | +20.30% |
-| Annualized Volatility | 3.42% | 3.60% |
+| Ending NAV (UGX 100M Base) | UGX 122.30M | UGX 120.31M |
+| Cumulative Return (1Y) | +22.30% | +20.31% |
+| Annualized Return (CAGR) | +22.30% | +20.31% |
+| Annualized Volatility | 3.43% | 3.61% |
 | Sharpe Ratio (vs. 364D T-Bill) | 2.29 | — |
-| Sortino Ratio | 3.75 | — |
+| Sortino Ratio | 3.76 | — |
 | Maximum Drawdown | 0.00% | -0.18% |
 | Portfolio Beta vs. EAC Bench | 1.02 | 1.00 |
 | Information Ratio | +2.97 | — |
