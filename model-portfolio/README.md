@@ -1,6 +1,6 @@
 # East African Multi-Asset Model Portfolio (UGX)
 
-> **Last Automated Valuation:** 2026-12-25 01:26 EAT | **Live UGX/KES Cross-Rate:** `33.25` (Live Yahoo Finance `UGX/USD ÷ KES/USD`)  
+> **Last Automated Valuation:** 2026-12-26 01:24 EAT | **Live UGX/KES Cross-Rate:** `33.25` (Live Yahoo Finance `UGX/USD ÷ KES/USD`)  
 > **Governance:** [Read Full Investment Policy Statement (IPS)](./IPS.md)
 
 ## 1. Risk-Adjusted Performance Summary (UGX Base = 100.0M)
