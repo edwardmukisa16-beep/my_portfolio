@@ -1,18 +1,18 @@
 # East African Multi-Asset Model Portfolio (UGX)
 
-> **Last Automated Valuation:** 2026-12-30 01:59 EAT | **Live UGX/KES Cross-Rate:** `33.19` (Live Yahoo Finance `UGX/USD ÷ KES/USD`)  
+> **Last Automated Valuation:** 2026-12-31 02:49 EAT | **Live UGX/KES Cross-Rate:** `33.22` (Live Yahoo Finance `UGX/USD ÷ KES/USD`)  
 > **Governance:** [Read Full Investment Policy Statement (IPS)](./IPS.md)
 
 ## 1. Risk-Adjusted Performance Summary (UGX Base = 100.0M)
 
 | Metric | Model Portfolio | EAC Benchmark |
 | --- | ---: | ---: |
-| Ending NAV (UGX 100M Base) | UGX 122.16M | UGX 120.18M |
-| Cumulative Return (1Y) | +22.16% | +20.18% |
-| Annualized Return (CAGR) | +22.16% | +20.18% |
-| Annualized Volatility | 3.39% | 3.58% |
+| Ending NAV (UGX 100M Base) | UGX 122.19M | UGX 120.21M |
+| Cumulative Return (1Y) | +22.19% | +20.21% |
+| Annualized Return (CAGR) | +22.19% | +20.21% |
+| Annualized Volatility | 3.40% | 3.58% |
 | Sharpe Ratio (vs. 364D T-Bill) | 2.28 | — |
-| Sortino Ratio | 3.70 | — |
+| Sortino Ratio | 3.71 | — |
 | Maximum Drawdown | 0.00% | -0.18% |
 | Portfolio Beta vs. EAC Bench | 1.02 | 1.00 |
 | Information Ratio | +2.97 | — |
@@ -35,7 +35,7 @@
 | Safaricom PLC (`SCOM`) | NSE (KES) | 6.0% | 6.0% | +0 bps | +2.07% |
 | Equity Group Holdings (`EQTY`) | NSE (KES) | 5.0% | 5.0% | +0 bps | +1.84% |
 | KCB Group PLC (`KCB`) | NSE (KES) | 5.0% | 5.0% | +0 bps | +2.18% |
-| East African Breweries (`EABL`) | NSE (KES) | 4.0% | 4.0% | +0 bps | +1.37% |
+| East African Breweries (`EABL`) | NSE (KES) | 4.0% | 4.0% | +0 bps | +1.38% |
 | BoU 15Y Treasury Bond (`BOU-15Y`) | BoU (UGX) | 25.0% | 25.0% | +0 bps | +4.14% |
 | BoU 10Y Treasury Bond (`BOU-10Y`) | BoU (UGX) | 20.0% | 20.0% | +0 bps | +3.15% |
 | BoU 364D Treasury Bill (`BOU-364D`) | BoU (UGX) | 10.0% | 10.0% | +0 bps | +1.24% |
