@@ -1,21 +1,21 @@
 # East African Multi-Asset Model Portfolio (UGX)
 
-> **Last Automated Valuation:** 2027-01-01 02:03 EAT | **Live UGX/KES Cross-Rate:** `33.33` (Live Yahoo Finance `UGX/USD ÷ KES/USD`)  
+> **Last Automated Valuation:** 2027-01-02 02:09 EAT | **Live UGX/KES Cross-Rate:** `32.66` (Live Yahoo Finance `UGX/USD ÷ KES/USD`)  
 > **Governance:** [Read Full Investment Policy Statement (IPS)](./IPS.md)
 
 ## 1. Risk-Adjusted Performance Summary (UGX Base = 100.0M)
 
 | Metric | Model Portfolio | EAC Benchmark |
 | --- | ---: | ---: |
-| Ending NAV (UGX 100M Base) | UGX 122.27M | UGX 120.29M |
-| Cumulative Return (1Y) | +22.27% | +20.29% |
-| Annualized Return (CAGR) | +22.27% | +20.29% |
-| Annualized Volatility | 3.42% | 3.60% |
-| Sharpe Ratio (vs. 364D T-Bill) | 2.29 | — |
-| Sortino Ratio | 3.75 | — |
+| Ending NAV (UGX 100M Base) | UGX 121.74M | UGX 119.78M |
+| Cumulative Return (1Y) | +21.74% | +19.78% |
+| Annualized Return (CAGR) | +21.74% | +19.78% |
+| Annualized Volatility | 3.31% | 3.51% |
+| Sharpe Ratio (vs. 364D T-Bill) | 2.23 | — |
+| Sortino Ratio | 3.53 | — |
 | Maximum Drawdown | 0.00% | -0.18% |
 | Portfolio Beta vs. EAC Bench | 1.02 | 1.00 |
-| Information Ratio | +2.97 | — |
+| Information Ratio | +2.95 | — |
 
 ---
 
@@ -32,10 +32,10 @@
 | MTN Uganda Ltd (`MTNU`) | USE (UGX) | 10.0% | 10.0% | +0 bps | +1.20% |
 | Stanbic Uganda Holdings (`SBU`) | USE (UGX) | 9.0% | 9.0% | +0 bps | +1.71% |
 | Bank of Baroda Uganda (`BOBU`) | USE (UGX) | 6.0% | 6.0% | +0 bps | +1.36% |
-| Safaricom PLC (`SCOM`) | NSE (KES) | 6.0% | 6.0% | +0 bps | +2.09% |
-| Equity Group Holdings (`EQTY`) | NSE (KES) | 5.0% | 5.0% | +0 bps | +1.86% |
-| KCB Group PLC (`KCB`) | NSE (KES) | 5.0% | 5.0% | +0 bps | +2.20% |
-| East African Breweries (`EABL`) | NSE (KES) | 4.0% | 4.0% | +0 bps | +1.39% |
+| Safaricom PLC (`SCOM`) | NSE (KES) | 6.0% | 6.0% | +0 bps | +1.96% |
+| Equity Group Holdings (`EQTY`) | NSE (KES) | 5.0% | 5.0% | +0 bps | +1.75% |
+| KCB Group PLC (`KCB`) | NSE (KES) | 5.0% | 5.0% | +0 bps | +2.09% |
+| East African Breweries (`EABL`) | NSE (KES) | 4.0% | 4.0% | +0 bps | +1.30% |
 | BoU 15Y Treasury Bond (`BOU-15Y`) | BoU (UGX) | 25.0% | 25.0% | +0 bps | +4.14% |
 | BoU 10Y Treasury Bond (`BOU-10Y`) | BoU (UGX) | 20.0% | 20.0% | +0 bps | +3.15% |
 | BoU 364D Treasury Bill (`BOU-364D`) | BoU (UGX) | 10.0% | 10.0% | +0 bps | +1.24% |
